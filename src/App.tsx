@@ -1,12 +1,19 @@
 import React from 'react';
 import ZScoreChart from './ZScoreChart';
+import './App.css';
 
 function App() {
   return (
-    <div style={{ width: '100%', height: '100vh', padding: '20px' }}>
-      <h2 style={{ textAlign: 'center' }}>Z-Score Line Chart</h2>
-      <ZScoreChart />
-    </div>
+    <main className="instrument">
+      <header>
+        <p className="instrument-kicker">Instrument 01 / Sample data</p>
+        <h1>Z-Score Line Chart</h1>
+        <p>Compare UV and PV across seven pages. Red markers flag values more than one standard deviation from their series mean.</p>
+      </header>
+      <section className="instrument-plot" aria-label="UV and PV by page">
+        <ZScoreChart />
+      </section>
+    </main>
   );
 }
 

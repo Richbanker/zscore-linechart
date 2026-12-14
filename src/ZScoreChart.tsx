@@ -33,7 +33,7 @@ const getZScoreData = (data: typeof rawData, key: keyof typeof rawData[0]) => {
   return data.map((item) => {
     const value = item[key] as number;
     const z = (value - mean) / stdDev;
-    const color = Math.abs(z) > 1 ? 'red' : key === 'pv' ? '#8884d8' : '#82ca9d';
+    const color = Math.abs(z) > 1 ? 'red' : key === 'pv' ? '#244054' : '#4c6258';
     return {
       ...item,
       [`${key}_z`]: z,
@@ -100,15 +100,15 @@ const renderCustomDot = (key: string) => {
 };
 
 export default function ZScoreChart() {
-  const segmentsPv = getSegmentsByZScore(data, 'pv', '#8884d8', 'red');
-  const segmentsUv = getSegmentsByZScore(data, 'uv', '#82ca9d', 'red');
+  const segmentsPv = getSegmentsByZScore(data, 'pv', '#244054', 'red');
+  const segmentsUv = getSegmentsByZScore(data, 'uv', '#4c6258', 'red');
 
   return (
-    <ResponsiveContainer width="100%" height={400}>
+    <ResponsiveContainer width="100%" height="100%">
       <LineChart data={data}>
-        <CartesianGrid strokeDasharray="3 3" />
+        <CartesianGrid stroke="#d6d9d4" strokeDasharray="3 3" />
         <XAxis dataKey="name" />
-        <YAxis />
+        <YAxis width={48} />
         <Tooltip />
         <Legend />
 
